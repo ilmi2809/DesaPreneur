@@ -17,12 +17,6 @@ class ProductController extends Controller
         return view('umkms.toko', compact('products'));
     }
 
-    public function upload()
-    {
-        $categories = Category::all(); // Ambil semua kategori
-        return view('umkms.products.upload', compact('categories'));
-    }
-
     public function store(Request $request, Umkm $umkm)
     {
         $validatedData = $request->validate([
@@ -95,6 +89,8 @@ class ProductController extends Controller
     // function untuk update product
     public function update(Request $request, Product $product)
     {
+        $this->authorizeOwner($product->umkm?->user_id);
+
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
@@ -130,6 +126,7 @@ class ProductController extends Controller
     public function edit($id)
     {
         $product = Product::findOrFail($id);
+        $this->authorizeOwner($product->umkm?->user_id);
         $categories = Category::all();
         return view('umkms.products.edit', compact('product', 'categories'));
     }
@@ -145,23 +142,8 @@ class ProductController extends Controller
     // function untuk hapus product
     public function destroy(Product $product)
     {
+        $this->authorizeOwner($product->umkm?->user_id);
         $product->delete();
         return redirect()->back()->with('success', 'Produk berhasil dihapus.');
     }
-
-    public function like($productId)
-    {
-        $product = Product::findOrFail($productId);
-        $product->likes_count++;
-        $product->save();
-
-        return response()->json(['success' => true, 'likes_count' => $product->likes_count]);
-    }
-
-    public function mostLiked()
-    {
-        $products = Product::with('images')->orderBy('likes_count', 'desc')->get();
-        return view('umkms.products.mostLiked', compact('products'));
-    }
-
 }

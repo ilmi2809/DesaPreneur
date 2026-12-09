@@ -44,6 +44,11 @@ class UMKMController extends Controller
             'link_google_maps' => 'required|string|max:255',
         ]);
 
+        // Satu pengguna hanya boleh punya satu UMKM; cek sebelum menyimpan
+        if (Umkm::where('user_id', auth()->id())->exists()) {
+            return redirect()->back()->with('error', 'Anda sudah mendaftarkan UMKM sebelumnya dan masih menunggu persetujuan admin.');
+        }
+
         // Simpan data UMKM ke dalam database
         $umkm = new Umkm($validatedData);
         $umkm->user_id = auth()->id();
@@ -62,12 +67,6 @@ class UMKMController extends Controller
                     return redirect()->back()->with('error', 'Invalid file uploaded.');
                 }
             }
-        }
-
-        // Periksa apakah UMKM sudah terdaftar sebelumnya
-        $existingUmkm = Umkm::where('user_id', auth()->id())->first();
-        if ($existingUmkm) {
-            return redirect()->back()->with('error', 'Anda sudah mendaftarkan UMKM sebelumnya dan masih menunggu persetujuan admin.');
         }
 
         return redirect()->route('umkms.create')->with('success', 'UMKM berhasil didaftarkan. Tunggu konfirmasi admin.');
@@ -89,6 +88,8 @@ class UMKMController extends Controller
 
     public function update(Request $request, Umkm $umkm)
     {
+        $this->authorizeOwner($umkm->user_id);
+
         // Validasi input data
         $validatedData = $request->validate([
             'nama' => 'required|string|max:255',

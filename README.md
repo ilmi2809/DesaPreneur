@@ -59,7 +59,7 @@ php artisan serve
 
 Open http://127.0.0.1:8000.
 
-The seeders create sample districts, villages, categories, UMKMs, products, and an admin account (see `database/seeders/AdminSeeder.php`).
+The seeders create sample districts, villages, categories, UMKMs, products, and an admin account (`admin@123.su`). Seeded accounts get random passwords; the admin and `yuwandi@gmail.com` passwords are printed in the terminal when you run the seeders.
 
 ## Author
 

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use Faker\Factory as Faker;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -22,17 +23,19 @@ class DatabaseSeeder extends Seeder
         $userEmail = 'yuwandi@gmail.com';
 
         if (!User::where('email', $userEmail)->exists()) {
+            $password = Str::random(16);
             User::create([
                 'name' => 'yuwandi',
                 'email' => $userEmail,
-                'password' => bcrypt('123456789'),
+                'password' => bcrypt($password),
                 'phone_number' => '1122334455',
             ]);
+            $this->command?->warn("User: $userEmail / $password");
         } else {
             echo "User with email $userEmail already exists. Skipping...\n";
         }
 
-        // Menambahkan 30 user tambahan dengan email @gmail.com, nomor telepon unik, dan password 'password123'
+        // Menambahkan 30 user dummy dengan email @gmail.com dan nomor telepon unik (password acak, tidak untuk login)
         $faker = Faker::create();
 
         $totalUser = 30;
@@ -46,7 +49,7 @@ class DatabaseSeeder extends Seeder
                 'name' => $name,
                 'email' => $email,
                 'phone_number' => $phoneNumber,
-                'password' => bcrypt('password123'),
+                'password' => bcrypt(Str::random(32)),
             ]);
         }
 
