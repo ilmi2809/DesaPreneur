@@ -39,6 +39,7 @@ Route::controller(AuthenticatedSessionController::class)->group(function () {
 // Pemilik UMKM dan pengguna yang login. Cek kepemilikan ada di controller.
 Route::middleware('auth')->group(function () {
     Route::get('/umkm/create', [UMKMController::class, 'create'])->name('umkms.create');
+    Route::get('/umkm/{umkm}', [UMKMController::class, 'show'])->name('umkm.show');
     Route::post('/umkms', [UMKMController::class, 'store'])->name('umkms.store');
     Route::get('/toko/{umkm}', [UMKMController::class, 'toko'])->name('toko');
     Route::put('/toko/{umkm}', [UMKMController::class, 'update'])->name('toko.update');
@@ -84,6 +85,5 @@ Route::middleware(['auth', PengurusMiddleware::class])->group(function () {
 });
 
 Route::get('/desas/{kecamatan}', [UMKMController::class, 'getDesasByKecamatan'])->name('desas.by-kecamatan');
-Route::get('/umkm/{umkm}', [UMKMController::class, 'show'])->name('umkm.show');
 Route::get('/umkms/products/mostLiked/{id}', [LikeController::class, 'getMostLikedProducts'])->name('umkms.products.mostLiked');
 Route::get('/recommendation/{id}', [ProductController::class, 'recommendationDetail'])->name('recommendation-detail');

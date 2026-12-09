@@ -34,7 +34,7 @@ A web platform that showcases village micro-businesses (UMKM) and their products
 | Backend | Laravel 11, PHP 8.2 |
 | Auth | Laravel Jetstream, Sanctum |
 | Frontend | Blade, Livewire 3, Tailwind CSS, DaisyUI, Chart.js, SweetAlert2 |
-| Database | MySQL |
+| Database | SQLite (MySQL also works) |
 | Build | Vite |
 
 ## Getting Started
@@ -48,9 +48,10 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Set your database credentials in `.env`, then run:
+The app uses SQLite by default. Create the empty database file, then set up the tables and sample data:
 
 ```bash
+php -r "touch('database/database.sqlite');"
 php artisan migrate --seed
 php artisan storage:link
 npm run dev
