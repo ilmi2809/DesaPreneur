@@ -151,19 +151,6 @@ class UMKMController extends Controller
         $umkm = UMKM::with('image')->findOrFail($umkm_id);
         $products = Product::where('umkm_id', $umkm_id)->with('images')->get();
         return view('admin.umkm.produk', compact('umkm', 'products'));
-
-        $kecamatan = $umkm->kecamatan;
-        $desa = $umkm->desa;
-        
-        // Mengirim data Umkm, gambar, dan kecamatan ke view umkms.umkm-show
-        return view('umkms.umkm-show', compact('umkm', 'images', 'kecamatans','desas'));
-    }
-
-    // Untuk menampilkan daftar UMKM pendaftar
-    public function indexPendaftar()
-    {
-        $umkmPendaftar = Umkm::where('disetujui', false)->get();
-        return view('admin.umkm.umkm-pendaftar', compact('umkmPendaftar'));
     }
 
     // Untuk menampilkan daftar UMKM aktif

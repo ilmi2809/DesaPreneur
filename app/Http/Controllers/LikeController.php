@@ -24,12 +24,6 @@ class LikeController extends Controller
         return response()->json(['success' => true]);
     }
 
-    public function getProductLikes($id)
-    {
-        $product = Product::withCount('likes')->findOrFail($id);
-        return view('product.detail', compact('product'));
-    }
-    
     public function getUserFavorites()
     {
         $userId = Auth::id();

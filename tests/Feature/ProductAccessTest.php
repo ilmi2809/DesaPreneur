@@ -77,6 +77,23 @@ class ProductAccessTest extends TestCase
         $this->assertDatabaseMissing('products', ['id' => $this->product->id]);
     }
 
+    public function test_only_approved_umkm_can_upload_product(): void
+    {
+        $payload = $this->productPayload();
+
+        $this->actingAs(User::factory()->create())->get(route('products.upload'))->assertForbidden();
+        $this->actingAs(User::factory()->create())->post(route('products.store'), $payload)->assertForbidden();
+
+        $this->umkm->update(['disetujui' => false]);
+        $this->actingAs($this->owner)->post(route('products.store'), $payload)->assertForbidden();
+        $this->assertSame(1, Product::count());
+
+        $this->umkm->update(['disetujui' => true]);
+        // fresh(): request nyata selalu memuat user baru, bukan relasi yang tersimpan dari request sebelumnya
+        $this->actingAs($this->owner->fresh())->post(route('products.store'), $payload)->assertSessionHas('success');
+        $this->assertSame(2, Product::count());
+    }
+
     public function test_user_can_register_only_one_umkm(): void
     {
         $user = User::factory()->create();

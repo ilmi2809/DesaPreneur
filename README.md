@@ -31,7 +31,7 @@ A web platform that showcases village micro-businesses (UMKM) and their products
 
 | Layer | Technology |
 |---|---|
-| Backend | Laravel 11, PHP 8.2 |
+| Backend | Laravel 12, PHP 8.2 |
 | Auth | Laravel Jetstream, Sanctum |
 | Frontend | Blade, Livewire 3, Tailwind CSS, DaisyUI, Chart.js, SweetAlert2 |
 | Database | SQLite (MySQL also works) |

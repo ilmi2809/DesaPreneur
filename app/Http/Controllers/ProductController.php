@@ -4,21 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\ProductImage;
-use App\Models\Umkm;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Category;
 
 class ProductController extends Controller
 {
-    public function index()
+    // Hanya UMKM yang sudah disetujui admin yang boleh menambah produk
+    private function approvedUmkm()
     {
-        $products = auth()->user()->umkm->products()->with('images')->get();
-        return view('umkms.toko', compact('products'));
+        $umkm = auth()->user()->umkms;
+        abort_unless($umkm && $umkm->disetujui, 403);
+        return $umkm;
     }
 
-    public function store(Request $request, Umkm $umkm)
+    public function store(Request $request)
     {
+        $umkm = $this->approvedUmkm();
+
         $validatedData = $request->validate([
             'name' => 'required|max:255',
             'description' => 'required',
@@ -34,7 +37,7 @@ class ProductController extends Controller
             'price' => $validatedData['price'],
             'category_id' => $validatedData['category_id'],
             'marketplace_link' => $validatedData['marketplace_link'] ?? null,
-            'umkm_id' => auth()->user()->umkms->id,
+            'umkm_id' => $umkm->id,
         ]);
 
         $product->save();
@@ -55,16 +58,9 @@ class ProductController extends Controller
 
     public function showUploadForm()
     {
+        $this->approvedUmkm();
         $categories = Category::all();
         return view('umkms.products.upload', compact('categories'));
-    }
-
-    // tambahan manda
-
-    // function untuk melihat detail product
-    public function show(Product $product)
-    {
-        return view('umkms.products.show', compact('product'));
     }
 
     // function untuk melihat detail product pada dashboard admin
