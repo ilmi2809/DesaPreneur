@@ -15,3 +15,5 @@ yarn-error.log
 /.vscode
 .env
 /vendor
+/public/storage
+/storage/*.key
